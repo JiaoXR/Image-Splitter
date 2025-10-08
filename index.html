@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>图片切分工具 - Image Splitter</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🖼️ 图片切分工具</h1>
+            <p class="subtitle">轻松将图片切分为多个部分</p>
+        </header>
+
+        <main>
+            <!-- 上传区域 -->
+            <section class="upload-section">
+                <div class="upload-area" id="uploadArea">
+                    <input type="file" id="fileInput" accept="image/jpeg,image/jpg,image/png,image/webp" hidden>
+                    <div class="upload-content">
+                        <svg class="upload-icon" viewBox="0 0 24 24" width="48" height="48">
+                            <path fill="currentColor" d="M9 16h6v-6h4l-7-7-7 7h4zm-4 2h14v2H5z"/>
+                        </svg>
+                        <p class="upload-text">点击上传或拖拽图片到此处</p>
+                        <p class="upload-hint">支持 JPG、PNG、WEBP 格式，建议大小 ≤ 10MB</p>
+                    </div>
+                </div>
+
+                <!-- 原图预览 -->
+                <div class="preview-container" id="previewContainer" style="display: none;">
+                    <img id="previewImage" alt="预览图片">
+                    <button class="btn-remove" id="removeBtn">✕ 移除图片</button>
+                </div>
+            </section>
+
+            <!-- 参数设置区 -->
+            <section class="config-section">
+                <div class="config-item">
+                    <label for="splitCount">切分份数 (2-9):</label>
+                    <input type="number" id="splitCount" min="2" max="9" value="4" class="input-number">
+                    <span class="config-hint" id="gridHint">2行 × 2列</span>
+                </div>
+            </section>
+
+            <!-- 操作区 -->
+            <section class="action-section">
+                <button class="btn btn-primary" id="splitBtn" disabled>
+                    <span class="btn-icon">✂️</span> 开始切分
+                </button>
+                <button class="btn btn-secondary" id="resetBtn">
+                    <span class="btn-icon">🔄</span> 重置
+                </button>
+            </section>
+
+            <!-- 加载动画 -->
+            <div class="loading-overlay" id="loadingOverlay" style="display: none;">
+                <div class="spinner"></div>
+                <p>正在切分图片...</p>
+            </div>
+
+            <!-- 结果预览区 -->
+            <section class="result-section" id="resultSection" style="display: none;">
+                <div class="result-header">
+                    <h2>切分结果</h2>
+                    <button class="btn btn-success" id="downloadAllBtn">
+                        <span class="btn-icon">📦</span> 打包下载全部
+                    </button>
+                </div>
+                <div class="result-grid" id="resultGrid">
+                    <!-- 切分后的图片将在此显示 -->
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>© 2025 图片切分工具 | 所有处理均在本地浏览器完成，保护您的隐私</p>
+        </footer>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
